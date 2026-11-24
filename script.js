@@ -58,9 +58,12 @@ function initializeClubMap() {
     scrollWheelZoom: false,
   });
 
+  // Drop Leaflet's optional "Leaflet" prefix (and its flag icon).
+  if (map.attributionControl) map.attributionControl.setPrefix(false);
+
   // OpenStreetMap Germany tiles are public and do not require an API key.
   const tileUrl = "https://tile.openstreetmap.de/{z}/{x}/{y}.png";
-  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · tiles <a href="https://www.openstreetmap.de/">openstreetmap.de</a>';
+  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright" aria-label="OpenStreetMap contributors">OSM contributors</a> · <a href="https://www.openstreetmap.de/">openstreetmap.de</a>';
   map.createPane("darkTilesPane").classList.add("leaflet-dark-tiles");
   map.createPane("lightTilesPane").classList.add("leaflet-light-tiles");
   const darkTiles = window.L.tileLayer(tileUrl, { pane: "darkTilesPane", maxZoom: 19, attribution });
@@ -70,6 +73,11 @@ function initializeClubMap() {
     position: "topright",
     collapsed: true,
   }).addTo(map);
+
+  // Attribution text has to stay legible on both the dark and the light tile set.
+  map.on("baselayerchange", (event) => {
+    mapElement.classList.toggle("map-light-mode", event.layer === lightTiles);
+  });
 
   const markerIcon = window.L.divIcon({
     className: "club-marker-wrap",

@@ -160,9 +160,9 @@
     />
     <link rel="stylesheet" href="vendor/fonts/fonts.css" />
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="style.css?v=20261108a" />
+    <link rel="stylesheet" href="style.css?v=20261124h" />
     <script defer src="vendor/leaflet/leaflet.js"></script>
-    <script defer src="script.js?v=20261106a"></script>
+    <script defer src="script.js?v=20261124a"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -221,13 +221,30 @@
                 >Посмотреть цены <span aria-hidden="true">↓</span></a
               >
             </div>
-            <a class="promo-sticker" href="#contacts" data-until="2027-01-01"
-              ><span class="promo-top">Мужчинам 30+</span
-              ><strong class="promo-big">Бесплатно</strong
-              ><span class="promo-bottom"
-                >групповые тренировки<br />до Нового года</span
-              ></a
-            >
+            <div class="hero-promos">
+              <a class="promo-sticker" href="#contacts" data-until="2027-01-01"
+                ><span class="promo-top">Мужчинам 30+</span
+                ><strong class="promo-big">Бесплатно</strong
+                ><span class="promo-bottom"
+                  >групповые тренировки<br />до Нового года</span
+                ></a
+              >
+              <a
+                class="promo-deal"
+                href="#personal-training"
+                aria-label="Персональные тренировки: −50%, 1 000 ₽ вместо 2 000 ₽. До 1 декабря 2026 года. Подробнее"
+              >
+                <span class="promo-deal-kicker">Персональные тренировки</span>
+                <span class="promo-deal-discount">−50%</span>
+                <span class="promo-deal-price"
+                  ><strong>1 000 ₽</strong> <s>2 000 ₽</s></span
+                >
+                <span class="promo-deal-until">до 1 декабря 2026 года</span>
+                <span class="promo-deal-link"
+                  >Подробнее <span aria-hidden="true">↗</span></span
+                >
+              </a>
+            </div>
             <p class="hero-note">
               <span class="status-dot"></span> От первого занятия до уверенной
               борьбы
@@ -549,12 +566,11 @@
                 ФОРМАТ<br /><span class="accent-text">И ЦЕНА</span>
               </h2>
             </div>
-            <p class="section-aside">Первое разовое занятие — 500 ₽.</p>
           </div>
           <div class="price-grid">
-            <article class="price-card reveal">
+            <article class="price-card price-card-group reveal">
               <span class="price-index">01 / РАЗОВО</span>
-              <h3>ОДНО<br />ЗАНЯТИЕ</h3>
+              <h3>ОДНО<br />ГРУППОВОЕ<br />ЗАНЯТИЕ</h3>
               <p class="price-amount">500 <span>₽</span></p>
               <p class="price-description">Для взрослой и детской группы</p>
               <a class="price-link" href="#contacts"
@@ -581,12 +597,25 @@
               >
             </article>
             <article
-              class="price-card price-card-personal reveal"
+              class="price-card price-card-personal price-card-promo reveal"
               id="personal-training"
             >
               <span class="price-index">03 / ИНДИВИДУАЛЬНО</span>
+              <span class="price-badge price-badge-promo">−50% АКЦИЯ</span>
               <h3>ПЕРСОНАЛЬНОЕ<br />ЗАНЯТИЕ</h3>
-              <p class="price-amount">2 000 <span>₽</span></p>
+              <div class="price-promo-price">
+                <span class="price-promo-new">1 000 <span>₽</span></span>
+                <s class="price-promo-old">2 000 ₽</s>
+              </div>
+              <p class="price-promo-save">
+                <strong>Экономия 1 000 ₽</strong>
+                <span>на каждой тренировке</span>
+              </p>
+              <p class="price-promo-until">До 1 декабря 2026 года</p>
+              <p class="price-promo-note">
+                Каждая разовая персональная тренировка — 1 000 ₽. Количество
+                покупок не ограничено.
+              </p>
               <p class="price-description">
                 Разовое занятие · время по договорённости
               </p>
